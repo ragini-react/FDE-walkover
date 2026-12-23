@@ -94,7 +94,7 @@ export const products: Product[] = [
       "Rollback to recent builds",
     ],
     role: "Puts the internal tools and web apps we build into production, quickly and with a custom domain.",
-    status: "Live",
+    status: "Beta",
     relationship: "Walkover product (walkover.in/products)",
   },
   {

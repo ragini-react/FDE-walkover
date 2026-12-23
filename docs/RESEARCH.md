@@ -26,7 +26,7 @@
 | viaSocket | walkover.in/products; © Walkover Web Solutions | Live | Integration layer, 2,300+ apps, managed auth, triggers/webhooks, Plug Builder |
 | GTWY | "Built by Walkover" | Live | Managed AI platform for agents/RAG; 400+ business customers, 4 lakh runs/month (self-reported) |
 | MSG91 | First Walkover product (2010) | Live | SMS, WhatsApp, RCS, email, voice, OTP, Hello; 2.5B+ API calls/month; 30,000+ businesses |
-| Embarko | walkover.in/products | Live | Hosting for static/server apps, domains, secrets, cron, rollbacks |
+| Embarko | walkover.in/products | **Beta** | Hosting for static/server apps, domains, secrets, cron, rollbacks |
 | 50agents | "A product from viaSocket" | Live | AI builds automations, agents, browser agents across 2,300+ apps |
 | M91 | "Built by MSG91" | **Beta** ("Free during beta") | Human approvals and escalating alerts for agents/software |
 | Mushrooms | viaSocket product | Live | MCP: one URL, 2,000+ apps, per-action permissions |
@@ -34,6 +34,12 @@
 | DocStar | **Not stated on docstar.io**; included per brief; docs.msg91.com is cited as an example | Live | Agent-written API docs, llms.txt, MCP server, OpenAPI |
 | Ekamula (ekamula.com) | **Not stated on site**; included per brief | Marked "Early access" (no status published) | Shared AI memory over MCP. ekamula.ai does not resolve |
 | Liliphant | walkover.in/products | Marked "Early access" | Page has almost no public content; excluded from delivery use and footer |
+
+### Re-checked 23 Dec 2026, for the Technology demos (`src/content/productDemos.ts`)
+- Embarko's site now says "Embarko is in Beta", so its status changed from Live to Beta.
+- viaSocket's homepage now says "3,000+ apps". The site still says 2,300+ everywhere (also used by 50agents.com); change both together if the new figure is confirmed.
+- Liliphant now describes itself: "An AI meeting notetaker that joins your calls, writes the notes, and keeps track of every follow-up still waiting on you." Its demo shows only that.
+- Names, orders and amounts in the demos are sample data. Accent colours on the stage are ours, not brand colours.
 
 ## Not done
 - Competitor and keyword-volume research: no SEO tools are connected. Keyword list in KEYWORDS.md is **unverified opportunities**, with no volume or difficulty figures.

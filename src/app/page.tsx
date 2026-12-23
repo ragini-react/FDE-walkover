@@ -5,13 +5,13 @@ import { SectionHead } from "@/components/Section";
 import { FinalCta } from "@/components/FinalCta";
 import { HeroLines } from "@/components/HeroLines";
 import { EmailCapture } from "@/components/EmailCapture";
-import { StoryFlow } from "@/components/StoryFlow";
-import { SolveFlow } from "@/components/SolveFlow";
-import { Untangle } from "@/components/Untangle";
+import { GuddaStory } from "@/components/gudda/GuddaStory";
+import { HowStory } from "@/components/HowStory";
+import { WorkEngine } from "@/components/WorkEngine";
+import { BeforeAfter } from "@/components/BeforeAfter";
 import { ToolStory } from "@/components/ToolStory";
 import { ProductShowcase } from "@/components/ProductShowcase";
-import { Icon } from "@/components/Icon";
-import { getProduct, products, type Product } from "@/content/products";
+import { products } from "@/content/products";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -21,12 +21,13 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
-/** The products shown working in the Technology showcase; the rest are one click away on /technology. */
-const showcase = ["msg91", "giddh", "viasocket", "gtwy", "embarko"]
-  .map(getProduct)
-  .filter((p): p is Product => Boolean(p))
-  .map(({ id, name, mark, category }) => ({ id, name, mark, category }));
-const moreProducts = products.length - showcase.length;
+/** Only what the showcase needs, so the client bundle stays small. */
+const showcase = products.map(({ id, name, mark, status }) => ({
+  id,
+  name,
+  mark,
+  status,
+}));
 
 const years = new Date().getFullYear() - site.foundingYear;
 const stats = [
@@ -68,11 +69,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" id="promise" aria-label="Our promise">
-        <div className="container">
-          <p className="manifesto">You don&apos;t need to understand AI, APIs or automation. Tell us what&apos;s slowing your business down. We find the right solution, build it, run it — and keep making it better.</p>
-        </div>
-      </section>
+      <GuddaStory />
 
       <section className="section" id="compare" aria-labelledby="compare-h">
         <div className="container">
@@ -81,17 +78,13 @@ export default function Home() {
             label="Before and after"
             title={
               <>
-                Same business. <em>Less friction.</em>
+                Sit back and relax. <em>Leave the rest to us.</em>
               </>
             }
-            lede="Same tools, same team. We connect the pieces, so the work flows on its own and anyone can follow it."
+            lede="The same work, before and after you hand it over."
             split
           />
-          <Untangle />
-          <p className="source">
-            Illustrative examples of typical solutions, not specific customer
-            projects.
-          </p>
+          <BeforeAfter />
         </div>
       </section>
 
@@ -102,13 +95,13 @@ export default function Home() {
             label="What we solve"
             title={
               <>
-                The busywork, gone. <em>The systems, connected.</em>
+                AI does the work. <em>Start to finish.</em>
               </>
             }
-            lede="Watch the busywork go."
+            lede="Follow one pile of work, from stuck to done."
             split
           />
-          <SolveFlow />
+          <WorkEngine />
           <div className="section-cta">
             <Link className="link" href="/services">
               All services{" "}
@@ -133,7 +126,7 @@ export default function Home() {
             lede="Your part is the first step. One accountable team does the rest, and stays to run it."
             split
           />
-          <StoryFlow />
+          <HowStory />
           <div className="section-cta">
             <Link className="link" href="/how-we-work">
               How we work, step by step{" "}
@@ -152,10 +145,10 @@ export default function Home() {
             label="Your tools"
             title={
               <>
-                Name any tool. <em>We&rsquo;ll build on it.</em>
+                Use your tools. <em>Or make your own.</em>
               </>
             }
-            lede="Even the one you just thought of."
+            lede="Keep the software you know. When nothing fits, describe what you need and we make it."
             split
           />
           <ToolStory />
@@ -173,40 +166,14 @@ export default function Home() {
                 <em>All made by {site.parentBrand}.</em>
               </>
             }
-            lede="Each one does one job. Watch it work. When one fits, your solution ships faster."
+            lede="Each one does one job. Pick any of them to watch it work and see what it could do for you."
             split
           />
           <ProductShowcase products={showcase} />
-          <ul className="logo-wall pf-extra" data-stagger>
-            <li>
-              <Link href="/technology" className="logo-cell logo-cell-yours">
-                <span
-                  className="pmark pmark-yours pmark-count"
-                  aria-hidden="true"
-                >
-                  +{moreProducts}
-                </span>
-                <span>
-                  <b>{moreProducts} more products</b>
-                  <small>API docs, approvals, MCP, memory and more</small>
-                </span>
-              </Link>
-            </li>
-            <li>
-              <Link href="/contact" className="logo-cell logo-cell-yours">
-                <span className="pmark pmark-yours" aria-hidden="true">
-                  <Icon name="plus" size={18} />
-                </span>
-                <span>
-                  <b>Your tool</b>
-                  <small>Built for your business</small>
-                </span>
-              </Link>
-            </li>
-          </ul>
+
           <div className="section-cta">
             <Link className="link" href="/technology">
-              What each product does{" "}
+              More about each product{" "}
               <span className="arrow" aria-hidden="true">
                 →
               </span>
