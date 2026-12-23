@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { services } from "../src/content/services.ts";
 import { products } from "../src/content/products.ts";
 import { problems } from "../src/content/problems.ts";
+import { productDemos } from "../src/content/productDemos.ts";
 import { articles } from "../src/content/insights.ts";
 
 const slugs = new Set(services.map((s) => s.slug));
@@ -29,9 +30,13 @@ test("products use official https URLs", () => {
   for (const p of products) assert.match(p.url, /^https:\/\//);
 });
 
+test("every product has a demo, and every demo a product", () => {
+  assert.deepEqual(productDemos.map((d) => d.id).sort(), [...pids].sort());
+});
+
 test("no banned hype words in copy", () => {
   const banned = /\b(revolutionary|cutting-edge|game-changing|next-generation|seamless(ly)?|transformative)\b/i;
-  const text = JSON.stringify({ services, products, problems, articles });
+  const text = JSON.stringify({ services, products, productDemos, problems, articles });
   assert.doesNotMatch(text, banned);
 });
 

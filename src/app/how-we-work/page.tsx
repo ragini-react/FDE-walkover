@@ -71,7 +71,7 @@ export default function HowWeWorkPage() {
   return (
     <>
       <PageHero variant="stack" title={<>You explain the problem. <em>We own the rest.</em></>}
-        crumbs={[{ name: "How we work", path: "/how-we-work" }]} art={<StoryFlow story="process" reveal={false} />} />
+        crumbs={[{ name: "How we work", path: "/how-we-work" }]} art={<StoryFlow />} />
 
       <section className="section" aria-labelledby="proc-h">
         <div className="container">

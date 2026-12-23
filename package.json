@@ -12,14 +12,18 @@
     "test:crawl": "node tests/crawl.mjs"
   },
   "dependencies": {
+    "gsap": "3.15.1",
+    "motion": "15.0.3",
     "next": "15.5.31",
     "react": "19.1.1",
-    "react-dom": "19.1.1"
+    "react-dom": "19.1.1",
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@types/node": "22.15.0",
     "@types/react": "19.1.12",
     "@types/react-dom": "19.1.9",
+    "@types/three": "0.188.0",
     "typescript": "5.9.2"
   }
 }
