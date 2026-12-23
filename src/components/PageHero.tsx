@@ -8,9 +8,10 @@ type Crumb = { name: string; path: string };
  * stack     — left-aligned headline, visual below (how we work)
  * editorial — oversized headline, lede beside it (about, industries, insights)
  * product   — split, for the technology ecosystem panel
+ * blog      — simple and left-aligned, lede directly under a one-line headline (blog)
  * article   — narrow reading column (insight articles)
  */
-type Variant = "split" | "center" | "stack" | "editorial" | "product" | "article";
+type Variant = "split" | "center" | "stack" | "editorial" | "product" | "blog" | "article";
 
 /**
  * Inner-page intro: one headline, one sentence, and an optional visual. Always light.

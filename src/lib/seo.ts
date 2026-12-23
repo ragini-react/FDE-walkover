@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
 import { absoluteUrl, site } from "@/config/site";
 
-export function pageMetadata({ title, description, path, type = "website", image = "/opengraph-image" }: {
+export function pageMetadata({ title, description, path, type = "website", image = "/opengraph-image", imageAlt, article }: {
   title: string; description: string; path: string; type?: "website" | "article";
   /** Share image path; defaults to the site-wide one. Services and insights pass their own. */
   image?: string;
+  /** Describe the share image when it is a photo. */
+  imageAlt?: string;
+  /** Article details for Open Graph (use with type "article"). */
+  article?: { publishedTime: string; modifiedTime: string; section: string; tags: string[]; authors: string[] };
 }): Metadata {
   const url = absoluteUrl(path);
   // A page's own openGraph object replaces its parent's, so the share image is always
   // named explicitly (see the opengraph-image.tsx files).
-  const images = [{ url: image, width: 1200, height: 630, alt: `${site.brand} — ${site.serviceName}` }];
+  const images = [{ url: image, width: 1200, height: 630, alt: imageAlt ?? `${site.brand} — ${site.serviceName}` }];
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type, siteName: `${site.brand} — ${site.serviceName}`, locale: "en_IN", images },
+    openGraph: { title, description, url, type, siteName: `${site.brand} — ${site.serviceName}`, locale: "en_IN", images, ...article },
     twitter: { card: "summary_large_image", title, description, images },
   };
 }
