@@ -24,8 +24,10 @@ npm run test:crawl -- http://localhost:3000   # crawl every route: status, h1, t
 All brand/contact data lives in `src/config/site.ts` (`brand` = MisterMake, `parentBrand` = Walkover, used only as backing). All copy lives in `src/content/*.ts`.
 
 ## Structure
-- `src/app/` — routes: `/`, `/problems`, `/services`, `/services/[18 slugs]`, `/how-we-work`, `/technology`, `/industries`, `/results`, `/about`, `/insights`, `/insights/[4 slugs]`, `/contact`, 404, `sitemap.xml`, `robots.txt`, `llms.txt`
+- `src/app/` — routes: `/`, `/problems`, `/services`, `/services/[18 slugs]`, `/how-we-work`, `/technology`, `/industries`, `/results`, `/about`, `/insights`, `/insights/[slug]`, `/blog`, `/blog/[slug]`, `/contact`, 404, `sitemap.xml`, `robots.txt`, `llms.txt`
 - `src/components/` — Header, Logo (MisterMake mark + wordmark), CTAs, HeroLines (generative hero canvas), Section/SectionHead, Manifesto (scroll-lit statement), FAQ, PageHero + breadcrumbs, FinalCta, Footer, SiteEffects (reveals, analytics)
+- `src/content/blog.ts` — long-form blog articles as typed blocks (`project` = confirmed facts about our own systems, `general` = illustration); `src/components/blog/` — card, reading page, diagrams, contents list. Photos in `public/blog/` are under the Unsplash License, credited in each article
+- Project articles (one automation project each) use animated scenes instead of photos: `heroes.tsx` (card and article picture), `projectDiagrams.tsx` (in-article diagrams), `motion.ts` + `Scene.tsx` (timelines, shared pause button), `visuals.css`. Newer projects keep picture and diagrams together in `scenes/<project>.tsx` (styles in `scenes/scenes.css`). The PNGs of the same name in `public/blog/` are stills of the hero scenes (1600×1000, and 1200×630 for link previews): re-export them if a hero scene changes
 - `src/app/api/lead/route.ts` — lead intake: validation, honeypot, forwarding to `LEAD_WEBHOOK_URL`; `src/lib/lead.ts` — client helper
 - `src/lib/seo.ts` — metadata + JSON-LD helpers; `src/lib/og.tsx` — share images; `src/lib/analytics.ts` — dataLayer events
 

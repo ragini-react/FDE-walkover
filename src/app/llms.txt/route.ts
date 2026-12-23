@@ -2,6 +2,7 @@ import { absoluteUrl, site } from "@/config/site";
 import { services } from "@/content/services";
 import { products } from "@/content/products";
 import { articleHref, articles } from "@/content/insights";
+import { blogPosts, postHref } from "@/content/blog";
 import { faqs } from "@/content/faqs";
 import { processSteps } from "@/content/process";
 
@@ -41,6 +42,9 @@ Customers keep the software they already use. Common examples: WhatsApp, Gmail, 
 
 ## Guides
 ${articles.map((a) => `- [${a.title}](${absoluteUrl(articleHref(a))}): ${a.description}`).join("\n")}
+
+## Blog
+${blogPosts.map((p) => `- [${p.title}](${absoluteUrl(postHref(p))}): ${p.description}`).join("\n")}
 
 ## FAQ
 ${faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
