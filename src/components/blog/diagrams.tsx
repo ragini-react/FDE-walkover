@@ -59,10 +59,10 @@ function Suitability() {
     <div className="dg-matrix">
       <span className="dg-axis dg-axis-y label" aria-hidden="true">Happens more often →</span>
       <ul>
-        <li><strong>Write the rules first</strong><span>Happens often, but everyone does it differently. Agree one way, then automate.</span></li>
-        <li className="best"><strong>Automate first</strong><span>Happens often and follows clear rules. Updates, reminders, reconciliations.</span></li>
+        <li><strong>Write the rules first</strong><span>Happens often, but everyone does it differently. Agree one way, then build.</span></li>
+        <li className="best"><strong>Start here</strong><span>Happens often and follows clear rules. Updates, reminders, reconciliations.</span></li>
         <li><strong>Leave with people</strong><span>Rare and different every time. Negotiations, sensitive conversations.</span></li>
-        <li><strong>Automate if mistakes are costly</strong><span>Rare but rule-based. Annual filings, licence renewals.</span></li>
+        <li><strong>Build if mistakes are costly</strong><span>Rare but rule-based. Annual filings, licence renewals.</span></li>
       </ul>
       <span className="dg-axis label" aria-hidden="true">Rules are clearer →</span>
     </div>

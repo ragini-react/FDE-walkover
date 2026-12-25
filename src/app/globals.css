@@ -652,30 +652,58 @@ h1 em, h2 em, .band-title em, .statement em, .hero-title em {
 /* ==========================================================================
    Closing CTA & footer
    ========================================================================== */
-.closing { padding-block: var(--section); border-top: 1px solid var(--line); }
-.closing-copy { display: grid; justify-items: center; max-width: 40rem; margin-inline: auto; text-align: center; }
+.closing { position: relative; padding-block: var(--section); border-top: 1px solid var(--line); overflow: hidden; }
+.closing-lines { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink); pointer-events: none; }
+.closing-copy { position: relative; display: grid; justify-items: center; max-width: 40rem; margin-inline: auto; text-align: center; }
 .closing h2 { font-size: clamp(2.3rem, 1.3rem + 3.4vw, 4.2rem); letter-spacing: -0.05em; line-height: 1.02; max-width: 15ch; }
-.closing-sub { margin: 1.1rem 0 2.2rem; color: var(--muted); font-size: var(--t-lead); line-height: 1.55; }
+.closing-sub { margin: 1.1rem 0 1.9rem; color: var(--muted); font-size: var(--t-lead); line-height: 1.55; }
 .closing-form { display: flex; justify-content: center; width: 100%; }
 .closing-form .ecap { width: min(100%, 28rem); }
 .closing-meta { margin-top: 1.25rem; font-size: 0.84rem; color: var(--muted); }
 .closing-meta a { color: var(--ink-2); font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--line-2); transition: border-color 0.2s; }
 .closing-meta a:hover { border-color: var(--ink); }
 
-.footer { padding-block: 4.5rem 2rem; font-size: var(--t-small); border-top: 1px solid var(--line); background: var(--bg-2); overflow: hidden; }
-.footer-top { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+/* The footer is a dark panel in both themes, so it carries its own colours. The margin keeps it clear of the section above. */
+.footer {
+  color-scheme: dark;
+  --bg-2: oklch(0.145 0.005 265);
+  --line: oklch(1 0 0 / 0.09);
+  --line-2: oklch(1 0 0 / 0.2);
+  --ink: oklch(0.965 0.003 95);
+  --ink-2: oklch(0.84 0.004 265);
+  --muted: oklch(0.66 0.006 265);
+  --btn: var(--ink);
+  --btn-ink: oklch(0.17 0.004 265);
+  --btn-hover: oklch(0.86 0.003 95);
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); padding-top: clamp(4rem, 3rem + 3.5vw, 6rem);
+  border-top: 1px solid var(--line); background: var(--bg-2); color: var(--ink); font-size: 0.93rem; overflow: hidden;
+}
+.footer-top { display: grid; gap: 3rem 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .footer-brand { grid-column: 1 / -1; }
-@media (min-width: 960px) { .footer-top { grid-template-columns: 4fr 2fr 2fr 2fr; } .footer-brand { grid-column: auto; } }
-.footer-brand .brand { margin-bottom: 1.5rem; }
-.footer-brand p { color: var(--muted); max-width: 22rem; }
-.footer-brand p + p { margin-top: 1rem; }
-.footer h2 { font: 400 var(--t-label) var(--mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.25rem; }
-.footer ul { display: grid; gap: 0.7rem; }
-.footer a { color: var(--ink-2); transition: color 0.2s; }
-.footer a:hover { color: var(--ink); }
-.footer-bottom { margin-top: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: var(--muted); }
-.footer-bottom nav { display: flex; gap: 1.5rem; }
-.footer-bottom a { color: var(--muted); }
+.footer-line { margin: 1.75rem 0 2rem; font: 500 clamp(1.5rem, 1.3rem + 0.9vw, 2rem)/1.15 var(--display); letter-spacing: -0.035em; }
+.footer-line em { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.012em; }
+.footer h2 { font: 400 var(--t-small)/1.4 var(--sans); letter-spacing: 0; color: var(--muted); margin-bottom: 1.5rem; }
+.footer ul { display: grid; gap: 0.9rem; line-height: 1.4; }
+.footer li a, .footer-bottom a { transition: color 0.2s; }
+.footer li a { color: var(--ink-2); }
+.footer li a:hover, .footer-bottom a:hover { color: var(--ink); }
+@media (max-width: 639px) { .footer-products, .footer-products ul { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; } .footer-products h2 { grid-column: 1 / -1; } .footer-products ul { column-gap: 1.5rem; } }
+@media (min-width: 640px) { .footer-top { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 960px) {
+  .footer-top { grid-template-columns: 6fr 2fr 2fr 1.4fr; }
+  .footer-brand { grid-column: auto; }
+}
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; margin-top: clamp(3.5rem, 2.75rem + 2.5vw, 5rem); font-size: 0.82rem; color: var(--muted); }
+.footer-bottom nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+@media (max-width: 639px) { .footer-bottom nav { width: 100%; } .footer-copy { width: 100%; } }
+/* While the dark footer is in view, the see-through header and mobile bar turn solid so they don't go grey. */
+:root[data-footer] :is(.header[data-scrolled="true"], .mcta) { background: var(--bg); }
+
+/* The brand name across the foot of the page: faint and softly blurred, so the sharp dots stand out. Dots pass behind it on one canvas and in front of it on another. */
+.fw { position: relative; margin-top: clamp(1rem, 0.5rem + 1.5vw, 2rem); padding-block: clamp(3.5rem, 1.5rem + 5.5vw, 6rem) clamp(1.25rem, 0.5rem + 1.6vw, 2rem); color: var(--ink); }
+.fw-name { position: relative; height: auto; overflow: visible; color: color-mix(in oklab, var(--ink) 13%, var(--bg-2)); filter: blur(clamp(0.6px, 0.15vw, 2.1px)); }
+.fw-name text { font: 600 166.2px var(--display); letter-spacing: -0.02em; fill: currentColor; }
+.fw-dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* ==========================================================================
    Motion — slow, short distances; everything visible without JS
@@ -1564,7 +1592,7 @@ h1 em, h2 em, .band-title em, .statement em, .hero-title em {
 .mcta .btn { flex: 1; height: 2.75rem; }
 .mcta .btn-primary { flex: 1.4; }
 @media (min-width: 1080px) { .mcta { display: none; } }
-@media (max-width: 1079px) { .footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); } }
+@media (max-width: 1079px) { .fw { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); } }
 @media (prefers-reduced-motion: reduce) { .mcta { transition: none; } }
 
 /* Comparison table (how we work) ----------------------------------------- */
@@ -1655,34 +1683,58 @@ h1 em, h2 em, .band-title em, .statement em, .hero-title em {
 
 
 /* ==========================================================================
-   Home — Technology (ProductShowcase): a dock of products, one stage, three steps.
-   The stage takes a soft wash of the product's accent (--px-c), and rings spread
-   from the product in the middle. Styles show finished pictures; lib/cues moves them.
+   Home — Technology (ProductShowcase): four products and a menu, one stage, three steps.
+   The stage takes a soft wash of the product's accent (--px-c). Styles show finished pictures; lib/cues moves them.
    ========================================================================== */
 @property --px-c { syntax: "<color>"; inherits: true; initial-value: #3b6fb5; }
-.px { --px-tint: color-mix(in oklab, var(--px-c) 11%, var(--raise)); --px-text: color-mix(in oklab, var(--px-c) 78%, var(--ink)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; transition: --px-c 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+.px { --px-tint: color-mix(in oklab, var(--px-c) 11%, var(--raise)); --px-text: color-mix(in oklab, var(--px-c) 78%, var(--ink)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; transition: --px-c 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
 
-/* The dock */
-.px-dock { position: relative; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 0.2rem; padding: 0.4rem; border: 1px solid var(--line); border-radius: calc(var(--r) * 1.4); background: var(--bg-2); }
-.px-dock button { position: relative; display: grid; justify-items: center; align-content: center; gap: 0.55rem; min-width: 0; padding: 0.8rem 0.25rem 0.75rem; border: 1px solid transparent; border-radius: 1.1rem; background: none; color: var(--muted); font: 500 0.88rem/1.1 var(--display); letter-spacing: -0.015em; cursor: pointer; overflow: hidden; transition: color 0.25s, background-color 0.3s, border-color 0.3s; }
-.px-dock .pmark { transition: transform 0.45s var(--ease), box-shadow 0.3s; }
-@media (hover: hover) { .px-dock button:hover { color: var(--ink); } .px-dock button:hover .pmark { transform: translateY(-3px); box-shadow: var(--shadow); } }
-.px-dock button[aria-selected="true"] { border-color: var(--line); background: var(--raise); box-shadow: var(--shadow-sm); color: var(--ink); }
+/* The dock: four products, and a menu for the rest */
+.px-dock { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.25rem; padding: 0.4rem; border-radius: calc(var(--r) * 1.4); background: var(--bg-3); }
+.px-tabs { display: contents; }
+.px-dock button { display: flex; align-items: center; gap: 0.8rem; width: 100%; min-width: 0; padding: 0.75rem 0.85rem; border: 0; border-radius: 1.1rem; background: none; color: var(--ink); text-align: left; cursor: pointer; transition: background-color 0.3s, box-shadow 0.3s; }
+@media (hover: hover) { .px-dock button:hover { background: var(--hover); } }
+.px-dock button:is([aria-selected="true"], .is-on) { background: var(--raise); box-shadow: var(--shadow-sm); }
+@media (prefers-color-scheme: dark) { .px-dock button:is([aria-selected="true"], .is-on) { background: color-mix(in oklab, var(--ink) 13%, var(--bg-3)); } }
 .px-dock button:focus-visible, .px-steps button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.px-dock .film-prog i, .px-steps .film-prog i { background: var(--px-c); }
+.px-label { display: grid; min-width: 0; }
+.px-label b { overflow: hidden; font: 500 1rem/1.3 var(--display); letter-spacing: -0.02em; text-overflow: ellipsis; white-space: nowrap; }
+.px-label small { overflow: hidden; color: var(--muted); font: 400 0.82rem/1.35 var(--sans); text-overflow: ellipsis; white-space: nowrap; }
+.px-more { min-width: 0; }
+.px-grid { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line-2); border-radius: 0.75rem; color: var(--ink-2); }
+.px-grid svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.px-chev { flex: none; width: 1rem; height: 1rem; margin-left: auto; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: rotate 0.3s var(--ease); }
+[aria-expanded="true"] > .px-chev { rotate: 180deg; }
+.px-menu { position: absolute; top: calc(100% + 0.5rem); right: 0; display: grid; width: min(100%, 17rem); padding: 0.4rem; border: 1px solid var(--line); border-radius: calc(var(--r) * 1.4); background: var(--raise); box-shadow: var(--shadow-lg); animation: px-menu 0.25s var(--ease); }
+.px-menu[hidden] { display: none; }
+.px-menu button { padding: 0.45rem 0.6rem; border-radius: 0.95rem; }
+.px-menu [aria-current] { background: var(--bg-3); }
+@keyframes px-menu { from { opacity: 0; translate: 0 -0.4rem; } }
+/* Narrow: names sit under their logos, so all five still fit in one row */
 @media (max-width: 999px) {
-  .px-dock { display: flex; overflow-x: auto; scrollbar-width: none; }
-  .px-dock::-webkit-scrollbar { display: none; }
-  .px-dock button { flex: none; width: 5.6rem; }
+  .px-dock { gap: 0; padding: 0.3rem; }
+  .px-tabs button, .px-more > button { flex-direction: column; justify-content: center; gap: 0.45rem; padding: 0.7rem 0 0.6rem; text-align: center; }
+  :is(.px-tabs, .px-more > button) small, .px-chev { display: none; }
+  :is(.px-tabs, .px-more > button) .px-label { max-width: 100%; }
+  :is(.px-tabs, .px-more > button) .px-label b { font-size: clamp(0.7rem, 0.45rem + 1.35vw, 0.95rem); }
+}
+@media (min-width: 1000px) and (max-width: 1179px) { .px-tabs button, .px-more > button { gap: 0.6rem; padding-inline: 0.55rem 0.4rem; } }
+@media (min-width: 360px) and (max-width: 559px) {
+  .px-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .px-menu button { gap: 0.6rem; padding: 0.5rem; }
+  .px-menu .pmark { width: 2.25rem; height: 2.25rem; border-radius: 0.6rem; }
+  .px-menu .pmark img { width: 1.4rem; height: 1.4rem; }
+  .px-menu .px-label b { font-size: 0.95rem; }
+  .px-menu .px-label small { font-size: 0.76rem; }
 }
 
 /* The stage */
-.px-stage { position: relative; isolation: isolate; height: 36rem; padding: 5.25rem 2rem 1.75rem; border: 1px solid color-mix(in oklab, var(--px-c) 18%, var(--line)); border-radius: calc(var(--r) * 1.4); background: radial-gradient(ellipse 60% 75% at 50% 56%, color-mix(in oklab, var(--px-c) 15%, transparent), transparent 75%), color-mix(in oklab, var(--px-c) 5%, var(--bg-2)); box-shadow: var(--shadow); overflow: hidden; }
-.px-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: repeating-radial-gradient(circle at 50% 56%, transparent 0 57px, color-mix(in oklab, var(--px-c) 20%, transparent) 57px 58px); mask: radial-gradient(circle 34rem at 50% 56%, #000 15%, transparent); }
+.px-stage { position: relative; isolation: isolate; height: 34rem; padding: 5rem 2.5rem 2.5rem; border-radius: calc(var(--r) * 1.4); background: radial-gradient(ellipse 60% 75% at 50% 53.7%, color-mix(in oklab, var(--px-c) 15%, transparent), transparent 75%), color-mix(in oklab, var(--px-c) 5%, var(--bg-2)); overflow: hidden; }
 .px-stage .film-play { z-index: 3; border-color: var(--line-2); background: var(--raise); color: var(--ink); }
 .px-stage .film-play:hover { background: var(--bg-3); }
 .px-stage .film-play:focus-visible { outline-color: var(--ink); }
-.px-scene { display: grid; grid-template-columns: minmax(0, 23.5rem) minmax(14rem, 1fr) minmax(0, 23.5rem); align-items: center; height: 100%; }
+.px-scene { display: grid; grid-template-columns: minmax(0, 21.5rem) minmax(14rem, 1fr) minmax(0, 21.5rem); align-items: center; height: 100%; }
+@media (min-width: 1000px) { .px-stage .film-say { top: 2.1rem; left: 2.5rem; } }
 .px-view { height: 100%; }
 .px-side { position: relative; min-width: 0; }
 /* A place kept for what comes out, until it arrives */
@@ -1696,8 +1748,8 @@ h1 em, h2 em, .band-title em, .statement em, .hero-title em {
 .px-tile .pmark { width: 5.5rem; height: 5.5rem; border-radius: 1.5rem; border-color: color-mix(in oklab, var(--px-c) 25%, transparent); box-shadow: var(--shadow-lg); }
 .px-tile .pmark img { width: 3.4rem; height: 3.4rem; }
 .px-ring { position: absolute; width: 7.6rem; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--px-c), transparent 34%, transparent 50%, var(--px-c) 50%, transparent 84%); mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); }
-.px-hub p { position: absolute; top: calc(100% + 1.5rem); width: 10.5rem; color: var(--ink-2); font-size: 0.86rem; line-height: 1.35; text-align: center; }
-.px-hub p b { display: block; color: var(--ink); font: 500 1.05rem/1.4 var(--display); letter-spacing: -0.02em; }
+.px-hub p { position: absolute; top: calc(100% + 1.6rem); white-space: nowrap; }
+.px-hub p b { font: 500 1.1rem/1.4 var(--display); letter-spacing: -0.02em; }
 .px-hub p .px-tag { margin-left: 0.4rem; padding: 0.2rem 0.45rem; font-size: 0.72rem; letter-spacing: 0; vertical-align: 0.1em; }
 .px-wire { position: relative; display: block; height: 0; }
 .px-wire::before { content: ""; position: absolute; inset: -1px 1.1rem -1px 0; border-top: 2px dotted color-mix(in oklab, var(--px-c) 55%, transparent); }
@@ -1705,22 +1757,24 @@ h1 em, h2 em, .band-title em, .statement em, .hero-title em {
 .px-wire i { position: absolute; width: 0.85rem; height: 0.85rem; margin: -0.425rem; border-radius: 50%; background: var(--px-c); box-shadow: 0 0 0 5px color-mix(in oklab, var(--px-c) 22%, transparent); }
 
 /* Panes */
-.px-pane { border: 1px solid var(--line-2); border-radius: 1.25rem; background: var(--raise); box-shadow: var(--shadow-lg); font-size: 0.9rem; line-height: 1.4; }
-.px-bar { display: flex; align-items: center; gap: 0.7rem; min-height: 3.6rem; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--line); }
+.px-pane { border: 1px solid var(--line-2); border-radius: 1.25rem; background: var(--raise); box-shadow: var(--shadow-lg); font-size: 0.95rem; line-height: 1.4; }
+.px-bar { display: flex; align-items: center; gap: 0.75rem; min-height: 4rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--line); }
 .px-ico { flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 0.65rem; background: var(--px-c); color: #fff; }
 .px-ico.is-soft { width: 1.9rem; height: 1.9rem; background: var(--px-tint); color: var(--px-text); }
-.px-title { display: grid; min-width: 0; margin-right: auto; }
-.px-title b { font: 500 1rem/1.25 var(--display); letter-spacing: -0.02em; }
-.px-title small, .px-row-t small { color: var(--muted); font-size: 0.8rem; line-height: 1.3; }
-.px-body { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; padding: 0.9rem; }
-.px-list { display: grid; gap: 0.45rem; }
-.px-row { position: relative; display: flex; align-items: center; gap: 0.65rem; min-height: 3.1rem; padding: 0.45rem 0.7rem; border: 1px solid var(--line); border-radius: 0.8rem; background: var(--raise); }
-.is-tight .px-row { min-height: 2.6rem; padding-block: 0.3rem; }
+.px-title { min-width: 0; margin-right: auto; font: 500 1.05rem/1.25 var(--display); letter-spacing: -0.02em; }
+.px-row-t small { color: var(--muted); font-size: 0.8rem; line-height: 1.3; }
+.px-body { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.25rem; }
+/* Rows sit straight on the pane, parted by a hairline. A lit row reaches a little past them, so the text stays in line. */
+.px-list { display: grid; margin-block: -0.4rem; }
+.px-list:has(> .is-lit:only-child) { margin-block: 0; }
+.px-row { position: relative; display: flex; align-items: center; gap: 0.8rem; min-height: 3.25rem; padding-block: 0.5rem; }
+.px-list:not(.is-chain) .px-row + .px-row:not(.is-lit, .is-warn) { border-top: 1px solid var(--line); }
+.px-row:is(.is-lit, .is-warn) { margin-inline: -0.65rem; padding-inline: 0.65rem; border-radius: 0.8rem; }
+.px-row.is-lit { background: var(--px-tint); }
+.px-row.is-warn { background: color-mix(in oklab, var(--warn) 12%, var(--raise)); }
+.is-chain .px-row + .px-row::before { content: ""; position: absolute; left: calc(0.95rem - 1px); top: -0.45rem; width: 2px; height: 0.9rem; border-radius: 2px; background: color-mix(in oklab, var(--px-c) 40%, var(--line)); }
 .px-row-t { display: grid; min-width: 0; margin-right: auto; }
 .px-row-t b { font-weight: 500; line-height: 1.3; }
-.px-row.is-lit { border-color: color-mix(in oklab, var(--px-c) 45%, var(--line)); background: var(--px-tint); }
-.px-row.is-warn { border-color: color-mix(in oklab, var(--warn) 55%, var(--line)); background: color-mix(in oklab, var(--warn) 10%, var(--raise)); }
-.is-chain .px-row + .px-row::before { content: ""; position: absolute; left: 1.6rem; bottom: 100%; width: 2px; height: calc(0.45rem + 2px); background: color-mix(in oklab, var(--px-c) 45%, var(--line)); }
 .px-tag { flex: none; display: inline-flex; align-items: center; padding: 0.3rem 0.6rem; border-radius: 999px; background: var(--bg-3); color: var(--ink-2); font: 500 0.75rem/1.15 var(--sans); white-space: nowrap; }
 .px-tag.is-ok { background: color-mix(in oklab, var(--live) 17%, var(--raise)); color: color-mix(in oklab, var(--ok) 65%, var(--ink)); }
 .px-tag.is-accent { background: color-mix(in oklab, var(--px-c) 16%, var(--raise)); color: var(--px-text); }
@@ -1730,40 +1784,34 @@ h1 em, h2 em, .band-title em, .statement em, .hero-title em {
 .px-turn.is-wide, .px-turn.is-wide > * { justify-items: stretch; justify-self: stretch; }
 .px-tick { flex: none; display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--ok); color: #fff; }
 .px-tick svg { stroke-width: 2.8; }
-.px-done { display: flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.7rem; border-radius: 0.7rem; background: color-mix(in oklab, var(--live) 13%, var(--raise)); color: color-mix(in oklab, var(--ok) 65%, var(--ink)); font-size: 0.84rem; font-weight: 500; line-height: 1.3; }
-.px-done svg { flex: none; }
-.px-code { padding: 0.75rem 0.85rem; border: 1px dashed color-mix(in oklab, var(--px-c) 45%, var(--line)); border-radius: 0.8rem; background: var(--px-tint); }
-.px-code small { display: block; color: var(--muted); font-size: 0.78rem; }
+.px-code { padding: 0.9rem 1rem; border-radius: 0.8rem; background: var(--px-tint); }
 .px-code span { display: inline-block; max-width: 100%; font-weight: 500; overflow-wrap: anywhere; }
 .px-code.is-tall { font-size: 1.05rem; line-height: 1.5; }
-.px-code mark { padding: 0.05rem 0.3rem; border-radius: 0.3rem; background: color-mix(in oklab, var(--px-c) 24%, var(--raise)); color: inherit; font-weight: 500; }
-.px-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.65rem 1rem; border-radius: 0.7rem; background: var(--btn); color: var(--btn-ink); font: 500 0.88rem/1 var(--sans); }
+.px-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.8rem 1rem; border-radius: 0.7rem; background: var(--btn); color: var(--btn-ink); font: 500 0.88rem/1 var(--sans); }
 .px-btn.is-ok { background: var(--ok); color: #fff; }
 .px-btn.is-quiet { background: var(--bg-3); color: var(--ink); }
-.px-pointer { position: absolute; right: 45%; bottom: -0.15rem; z-index: 2; }
+.px-pointer { position: absolute; right: 45%; bottom: 0.2rem; z-index: 2; }
 .px-pointer svg { width: 1.6rem; height: 1.6rem; fill: var(--ink); stroke: var(--raise); stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 2px 3px oklch(0 0 0 / 0.25)); }
 .px-pointer.on-approve { right: 18%; bottom: -0.35rem; }
-.px-say { justify-self: start; max-width: 88%; padding: 0.55rem 0.8rem; border-radius: 0.95rem 0.95rem 0.95rem 0.3rem; background: var(--bg-3); }
+.px-say { justify-self: start; max-width: 92%; padding: 0.65rem 0.95rem; border-radius: 0.95rem 0.95rem 0.95rem 0.3rem; background: var(--bg-3); }
 .px-say.is-me { justify-self: end; border-radius: 0.95rem 0.95rem 0.3rem; background: var(--px-c); color: #fff; }
-.px-say small { display: block; font-size: 0.74rem; line-height: 1.35; opacity: 0.8; }
-.px-chat { position: relative; display: grid; align-content: start; gap: 0.6rem; min-height: 12rem; }
-.px-dots { position: absolute; top: 3.4rem; left: 0; display: flex; gap: 0.3rem; padding: 0.8rem 0.9rem; border-radius: 0.95rem; background: var(--bg-3); }
+.px-chat { position: relative; display: grid; align-content: start; gap: 1rem; min-height: 6.6rem; }
+.px-dots { position: absolute; top: 3.7rem; left: 0; display: flex; gap: 0.3rem; padding: 0.8rem 0.9rem; border-radius: 0.95rem; background: var(--bg-3); }
 .px-dots i { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--muted); }
 
 /* Pieces that belong to one demo */
-.px-sum { display: grid; gap: 0.15rem; margin: 0; }
-.px-sum > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.45rem 0.6rem; border-radius: 0.6rem; }
-.px-sum dt { font: 400 0.9rem/1.4 var(--sans); letter-spacing: 0; }
-.px-sum dt i { display: block; color: var(--px-text); font-size: 0.78rem; font-style: normal; line-height: 1.3; }
+.px-sum { display: grid; margin-block: -0.4rem; }
+.px-sum > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; }
+.px-sum dt { font: 400 0.95rem/1.4 var(--sans); letter-spacing: 0; }
 .px-sum dd { font-weight: 500; font-variant-numeric: tabular-nums; }
-.px-sum .is-auto { background: var(--px-tint); }
-.px-sum .is-total { border-top: 1px solid var(--line); border-radius: 0; }
+.px-sum .is-total { border-top: 1px solid var(--line); }
 .px-sum .is-total > * { font-weight: 600; font-size: 1.02rem; }
 .px-ledger { width: 100%; border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
-.px-ledger :is(th, td) { padding: 0.42rem 0.5rem; border-bottom: 1px solid var(--line); font-weight: 400; text-align: right; }
+.px-ledger { margin-top: -0.4rem; }
+.px-ledger :is(th, td) { padding: 0.6rem 0; border-bottom: 1px solid var(--line); font-weight: 400; text-align: right; }
 .px-ledger :is(th, td):first-child { text-align: left; }
+.px-ledger tbody tr:last-child td { border: 0; }
 .px-ledger th { color: var(--muted); font-size: 0.78rem; }
-.px-ledger tfoot td { border: 0; color: color-mix(in oklab, var(--ok) 65%, var(--ink)); font-weight: 600; }
 .is-browser .px-bar { gap: 0.6rem; }
 .px-lights { display: flex; gap: 0.3rem; }
 .px-lights i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--line-2); }
@@ -1773,39 +1821,29 @@ h1 em, h2 em, .band-title em, .statement em, .hero-title em {
 .px-app-h b { font: 500 1rem/1.3 var(--display); letter-spacing: -0.02em; }
 .px-faces { display: flex; }
 .px-faces i { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; margin-left: -0.4rem; border: 2px solid var(--raise); border-radius: 50%; background: var(--px-c); color: #fff; font: 600 0.7rem/1 var(--sans); }
-.px-mini { position: relative; display: grid; gap: 0.55rem; padding: 0.6rem; border: 1px solid var(--line-2); border-radius: 0.8rem; background: var(--bg-2); }
-.px-mini > p { display: flex; align-items: center; justify-content: space-between; padding-inline: 0.2rem; }
-.px-mini b { font-weight: 500; }
-.px-mini .px-url { min-height: 0; background: var(--raise); }
-.px-qty { padding: 0.2rem 0.55rem; border: 1px solid var(--line-2); border-radius: 0.45rem; background: var(--raise); font-size: 0.82rem; }
-.px-phone { display: grid; align-content: start; gap: 0.8rem; width: min(100%, 18.5rem); min-height: 24rem; padding: 1rem 0.8rem 1.1rem; border: 7px solid oklch(0.24 0.006 265); border-radius: 2.4rem; background: linear-gradient(var(--px-tint), var(--raise)); box-shadow: var(--shadow-lg); font-size: 0.88rem; line-height: 1.4; }
+.px-phone { display: grid; align-content: start; gap: 1.5rem; width: min(100%, 17.5rem); min-height: 20rem; padding: 1.1rem 0.8rem; border: 7px solid oklch(0.24 0.006 265); border-radius: 2.4rem; background: linear-gradient(var(--px-tint), var(--raise)); box-shadow: var(--shadow-lg); font-size: 0.88rem; line-height: 1.4; }
 @media (prefers-color-scheme: dark) { .px-phone { border-color: oklch(0.36 0.006 265); } }
 .px-phone-h { display: flex; align-items: center; justify-content: space-between; padding-inline: 0.5rem; font: 500 1.7rem/1.4 var(--display); letter-spacing: -0.03em; }
-.px-alert { position: relative; display: grid; gap: 0.45rem; padding: 0.9rem; border: 1px solid var(--line); border-radius: 1.15rem; background: var(--raise); box-shadow: var(--shadow); }
-.px-alert small { color: var(--px-text); font-size: 0.78rem; font-weight: 500; }
+.px-alert { position: relative; display: grid; gap: 0.9rem; padding: 1.1rem 0.95rem 0.95rem; border: 1px solid var(--line); border-radius: 1.15rem; background: var(--raise); box-shadow: var(--shadow); }
 .px-alert b { font: 500 1.08rem/1.25 var(--display); letter-spacing: -0.02em; }
-.px-alert p { color: var(--ink-2); }
-.px-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.3rem; }
-.px-phone-f { display: flex; gap: 0.5rem; padding-inline: 0.5rem; color: var(--ink-2); font-size: 0.82rem; }
-.px-phone-f svg { flex: none; margin-top: 0.15rem; }
+.px-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 .px-toggle { flex: none; position: relative; width: 2.3rem; height: 1.35rem; border-radius: 999px; background: var(--line-2); }
 .px-toggle > span { position: absolute; inset: 0; border-radius: inherit; background: var(--ok); }
 .px-toggle > span::after, .px-toggle > i { content: ""; position: absolute; top: 0.175rem; left: 0.175rem; width: 1rem; height: 1rem; border-radius: 50%; background: #fff; }
 .px-toggle > span::after { left: auto; right: 0.175rem; }
 .px-toggle.is-on > i { display: none; }
-.px-lines { position: relative; padding: 0.4rem 0; font: 400 0.88rem/1.9 var(--mono); }
-.px-lines li:not(.px-scan) { padding-inline: 0.5rem; white-space: nowrap; }
+.px-lines { position: relative; font: 400 0.92rem/2.2 var(--mono); }
+.px-lines li:not(.px-scan) { padding-inline: 0.6rem; white-space: nowrap; }
 .px-lines i { color: var(--px-text); font-style: normal; }
 .px-lines .is-new, .px-doc .is-new { overflow: hidden; border-radius: 0.4rem; background: color-mix(in oklab, var(--live) 15%, var(--raise)); }
-.px-scan { position: absolute; left: 0; right: 0; height: 18%; border-radius: 0.4rem; background: color-mix(in oklab, var(--px-c) 20%, transparent); }
-.px-doc { display: grid; gap: 0.5rem; }
-.px-doc > p { display: flex; align-items: center; gap: 0.55rem; }
+.px-scan { position: absolute; left: 0; right: 0; height: 34%; border-radius: 0.4rem; background: color-mix(in oklab, var(--px-c) 20%, transparent); }
+.px-doc { display: grid; gap: 0.6rem; }
+.px-doc > p { display: flex; align-items: center; gap: 0.7rem; }
+.px-doc .is-new { padding: 0.35rem 0.7rem; color: var(--ink-2); }
 .px-doc b { font-weight: 500; }
-.px-doc ul { display: grid; gap: 0.2rem; color: var(--ink-2); font-size: 0.86rem; }
-.px-doc li { padding: 0.25rem 0.5rem; }
-.px-doc code { margin-right: 0.5rem; color: var(--ink); font: 500 0.84rem/1.4 var(--mono); }
+.px-doc code { color: var(--ink); font: 500 0.84rem/1.4 var(--mono); }
 .px-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.px-wave { display: flex; align-items: center; justify-content: space-between; height: 2.4rem; padding-inline: 0.2rem; }
+.px-wave { display: flex; align-items: center; justify-content: space-between; height: 2.75rem; padding-inline: 0.2rem; }
 .px-wave i { width: 4px; border-radius: 4px; background: var(--px-c); }
 
 /* The steps: every product's share one cell, so the page never jumps */
@@ -1813,20 +1851,19 @@ h1 em, h2 em, .band-title em, .statement em, .hero-title em {
 .px-panel { grid-area: 1 / 1; visibility: hidden; min-width: 0; }
 .px-panel.is-on { visibility: visible; }
 @supports not (grid-area: 1 / 1) { .px-panel:not(.is-on) { display: none; } }
-.px-steps { display: grid; gap: 0.35rem; }
+/* Plain text under a hairline, which fills as the step plays */
+.px-steps { display: grid; gap: 0.5rem 1.5rem; }
 @media (min-width: 760px) { .px-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.px-steps button { position: relative; display: flex; align-items: flex-start; gap: 0.8rem; width: 100%; height: 100%; padding: 0.95rem 1rem 1.05rem; border: 1px solid transparent; border-radius: 0.95rem; background: none; color: var(--ink-2); text-align: left; cursor: pointer; overflow: hidden; transition: background-color 0.3s, border-color 0.3s; }
-@media (hover: hover) { .px-steps button:hover { background: var(--hover); } }
-.px-steps button[aria-current] { border-color: var(--line); background: var(--raise); box-shadow: var(--shadow-sm); }
-.px-n { flex: none; display: grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: var(--bg-3); color: var(--ink-2); font: 500 0.84rem/1 var(--display); transition: background-color 0.3s, color 0.3s; }
-.px-steps button[aria-current] .px-n { background: var(--px-c); color: #fff; }
-.px-steps b { display: block; color: var(--ink); font: 500 1.05rem/1.35 var(--display); letter-spacing: -0.02em; }
-.px-steps small { display: block; margin-top: 0.15rem; color: var(--muted); font: 400 0.9rem/1.45 var(--sans); }
+.px-steps button { position: relative; display: block; width: 100%; height: 100%; padding: 1.1rem 0 0.75rem; border: 0; background: none; text-align: left; cursor: pointer; }
+.px-steps .film-prog { inset: 0 0 auto; background: var(--line); }
+.px-steps .film-prog i { background: var(--px-c); }
+.px-steps b { display: block; color: var(--muted); font: 500 1.08rem/1.35 var(--display); letter-spacing: -0.02em; transition: color 0.3s; }
+.px-steps button:is([aria-current], :hover) b { color: var(--ink); }
+.px-steps small { display: block; margin-top: 0.2rem; color: var(--muted); font: 400 0.92rem/1.45 var(--sans); }
 
 /* Narrow: the demo reads top to bottom, with the product between the two panes */
 @media (max-width: 999px) {
-  .px-stage { height: auto; min-height: 53.75rem; padding: 5.5rem 1rem 1.25rem; }
-  .px-stage::before { background: repeating-radial-gradient(circle at 50% 50%, transparent 0 57px, color-mix(in oklab, var(--px-c) 20%, transparent) 57px 58px); mask: radial-gradient(circle 26rem at 50% 50%, #000 15%, transparent); }
+  .px-stage { height: auto; min-height: 45rem; padding: 5.5rem 1rem 1.25rem; }
   .px-scene { grid-template-columns: minmax(0, 26rem); justify-content: center; align-content: center; height: auto; }
   .px-mid { grid-template-columns: none; justify-items: center; }
   .px-wire { width: 0; height: 1.5rem; }
@@ -1835,19 +1872,16 @@ h1 em, h2 em, .band-title em, .statement em, .hero-title em {
   .px-tile .pmark { width: 3.5rem; height: 3.5rem; border-radius: 1rem; }
   .px-tile .pmark img { width: 2.2rem; height: 2.2rem; }
   .px-ring { left: -0.7rem; width: 4.9rem; }
-  .px-hub p { position: static; width: 9.5rem; text-align: left; }
-  .px-body { gap: 0.45rem; padding: 0.7rem; }
-  .px-bar { min-height: 3.1rem; padding-block: 0.45rem; }
-  .px-row { min-height: 2.75rem; padding-block: 0.3rem; }
-  .px-list { gap: 0.35rem; }
-  .is-chain .px-row + .px-row::before { height: calc(0.35rem + 2px); }
+  .px-hub p { position: static; }
+  .px-body { padding: 1rem 1.1rem; }
+  .px-bar { min-height: 3.4rem; padding: 0.5rem 1.1rem; }
+  .px-row { min-height: 2.9rem; }
   .px-phone { min-height: 0; margin-inline: auto; }
-  .px-chat { min-height: 10.5rem; }
 }
 /* While it plays, the stage stays one screen tall and the view follows the action */
 @media (max-width: 999px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .px-stage { height: 40rem; min-height: 0; padding: 4.75rem 0 0; }
-  .px-view { padding: 0.75rem 1rem; overflow: hidden; mask: linear-gradient(transparent, #000 0.9rem, #000 calc(100% - 1rem), transparent); }
+  .px-view { display: grid; grid-template-columns: minmax(0, 1fr); align-content: safe center; padding: 0.75rem 1rem; overflow: hidden; mask: linear-gradient(transparent, #000 0.9rem, #000 calc(100% - 1rem), transparent); }
   .px-scene { padding-bottom: 1.5rem; }
   .px-stage .film-say { font-size: clamp(1.2rem, 0.9rem + 1.5vw, 1.8rem); }
 }
