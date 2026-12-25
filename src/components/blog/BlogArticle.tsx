@@ -138,9 +138,9 @@ export function BlogArticle({ post }: { post: BlogPost }) {
 
       <section className="bp-cta-wrap container" aria-labelledby="cta-h">
         <div className="bp-cta">
-          <h2 id="cta-h">Looking to Automate Your Business Operations?</h2>
-          <p>{post.cta ?? "Every business has repetitive processes that can be simplified through the right automation strategy. Explore how custom workflow automation and AI-powered solutions can help your team work more efficiently."}</p>
-          <Link className="btn" href="/contact" data-track="blog_cta" data-location={post.slug}>Let&rsquo;s Discuss Your Automation Requirements<span className="arrow" aria-hidden="true">→</span></Link>
+          <h2 id="cta-h">Need a Complete System or a Ready-to-Use Mini App?</h2>
+          <p>{post.cta ?? "Tell us which process takes up your team’s time. We can build a complete end-to-end system around it, or start with a ready-to-use mini app that handles one job well."}</p>
+          <Link className="btn" href="/contact" data-track="blog_cta" data-location={post.slug}>Let&rsquo;s Discuss What You Need<span className="arrow" aria-hidden="true">→</span></Link>
         </div>
       </section>
 

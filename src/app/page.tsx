@@ -166,7 +166,7 @@ export default function Home() {
                 <em>All made by {site.parentBrand}.</em>
               </>
             }
-            lede="Each one does one job. Pick any of them to watch it work and see what it could do for you."
+            lede="Each one does one job. Pick one to watch it work."
             split
           />
           <ProductShowcase products={showcase} />

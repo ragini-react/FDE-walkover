@@ -26,7 +26,7 @@ const presets = {
   run: { frames: [{ left: "0%", top: "0%", opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.85 }, { left: "100%", top: "100%", opacity: 0 }], secs: 0.8, ease: BOTH },
   back: { frames: [{ left: "100%", top: "100%", opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.85 }, { left: "0%", top: "0%", opacity: 0 }], secs: 0.8, ease: BOTH },
   /** A highlight reading down a list. */
-  sweep: { frames: [{ top: "0%", opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.9 }, { top: "82%", opacity: 0 }], secs: 2.3, ease: "linear" },
+  sweep: { frames: [{ top: "0%", opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.9 }, { top: "66%", opacity: 0 }], secs: 2.3, ease: "linear" },
   /** The pointer arrives from below right. */
   point: { frames: [{ opacity: 0, translate: "70px 60px" }, { opacity: 1, offset: 0.25 }, { opacity: 1, translate: "0 0" }], secs: 1, ease: BOTH },
   press: { frames: [{ scale: 1 }, { scale: 0.92 }, { scale: 1 }], secs: 0.4, brief: true },

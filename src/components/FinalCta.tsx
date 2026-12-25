@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { EmailCapture } from "./EmailCapture";
 import { site } from "@/config/site";
+import { ClosingLines } from "./ClosingLines";
 
 /** The closing ask: one headline, one line, the email field. */
 export function FinalCta({ title = "Tell us what needs to work", accent = "better." }: { title?: string; accent?: string }) {
   return (
     <section className="closing" aria-labelledby="closing-h">
+      <ClosingLines />
       <div className="container">
         <div className="closing-copy" data-stagger>
           <h2 id="closing-h">{title} <em>{accent}</em></h2>

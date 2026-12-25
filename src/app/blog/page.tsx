@@ -6,8 +6,8 @@ import { blogPosts } from "@/content/blog";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Blog — Notes on Automation, AI Agents and Custom Software",
-  description: "The MisterMake blog: plain-English posts on automating business tasks, AI agents, connecting your apps and building software that keeps running.",
+  title: "Blog — End-to-End Systems, Mini Apps and AI Agents",
+  description: "The MisterMake blog: plain-English posts on complete end-to-end business systems, ready-to-use mini apps, AI agents and software that keeps running.",
   path: "/blog",
 });
 
@@ -15,7 +15,7 @@ export default function BlogPage() {
   return (
     <>
       <PageHero variant="blog" kicker="The MisterMake blog" title={<>How to make work <em>run itself.</em></>}
-        lede="Practical articles and guides on automation, AI agents and connecting the tools you already use."
+        lede="See how complete end-to-end systems and ready-to-use mini apps take real business work from the first step to the last."
         crumbs={[{ name: "Blog", path: "/blog" }]} />
       <section className="section blist" aria-labelledby="latest-h">
         <div className="container">

@@ -55,6 +55,15 @@ export function SiteEffects() {
     return () => io.disconnect();
   }, [pathname]);
 
+  // Mark when the dark footer is on screen, so the see-through bars above it can turn solid.
+  useEffect(() => {
+    const footer = document.querySelector(".footer"), root = document.documentElement;
+    if (!footer || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([e]) => root.toggleAttribute("data-footer", e.isIntersecting));
+    io.observe(footer);
+    return () => { io.disconnect(); root.removeAttribute("data-footer"); };
+  }, []);
+
   // Cursor spotlight on cards marked .spot.
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
