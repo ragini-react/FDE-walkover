@@ -20,7 +20,7 @@ export default function BlogPage() {
       <section className="section blist" aria-labelledby="latest-h">
         <div className="container">
           <h2 id="latest-h" className="blist-h">Latest articles</h2>
-          <ul className="bcards" data-stagger>
+          <ul className="bcards">
             {blogPosts.map((p, i) => <li key={p.slug}><BlogCard post={p} priority={i < 2} /></li>)}
           </ul>
         </div>

@@ -666,6 +666,7 @@ h1 em, h2 em, .band-title em, .statement em, .hero-title em {
 /* The footer is a dark panel in both themes, so it carries its own colours. The margin keeps it clear of the section above. */
 .footer {
   color-scheme: dark;
+  --bg: oklch(0.165 0.004 265); /* also the text colour of selected text, see ::selection */
   --bg-2: oklch(0.145 0.005 265);
   --line: oklch(1 0 0 / 0.09);
   --line-2: oklch(1 0 0 / 0.2);
