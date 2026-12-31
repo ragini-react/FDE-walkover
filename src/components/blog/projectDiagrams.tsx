@@ -275,5 +275,5 @@ export const isProjectDiagram = (id: string): id is ProjectDiagramId => id in al
 
 export function ProjectDiagram({ id, caption }: { id: ProjectDiagramId; caption: string }) {
   const { dur, D } = all[id];
-  return <figure className="bp-fig dg" data-reveal><Scene dur={dur} className={`dg-body pd sc-${id.split("-")[0]}`}><D /></Scene><figcaption className="sc-cap">{caption}<MotionToggle /></figcaption></figure>;
+  return <figure className="bp-fig dg"><Scene dur={dur} className={`dg-body pd sc-${id.split("-")[0]}`}><D /></Scene><figcaption className="sc-cap">{caption}<MotionToggle /></figcaption></figure>;
 }

@@ -161,7 +161,7 @@ export function BlogArticle({ post }: { post: BlogPost }) {
             </nav>
           )}
           <h3 className="label bp-rel-h">Related articles</h3>
-          <ul className="posts" data-stagger>
+          <ul className="posts">
             {related.map((a) => (
               <li key={a.slug}>
                 <Link href={a.href} className="post spot">
